@@ -1,11 +1,18 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 
-export default function PokemonSolucion() {
-  const [pokemon, setPokemon] = useState(null);
+interface Pokemon {
+  name: string;
+  sprites: {
+    front_default: string;
+  };
+}
+
+export default function PokemonSolucion(): React.ReactElement {
+  const [pokemon, setPokemon] = useState<Pokemon | null>(null);
 
   useEffect(() => {
     fetch("https://pokeapi.co/api/v2/pokemon/pikachu")
-      .then(r => r.json())
+      .then((r) => r.json())
       .then(setPokemon);
   }, []);
 

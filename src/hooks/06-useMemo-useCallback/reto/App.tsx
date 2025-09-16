@@ -1,7 +1,7 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, CSSProperties } from 'react';
 
 // Función costosa para calcular el factorial
-function factorial(n) {
+function factorial(n: number): number | string {
     if (n < 0) return 'No definido';
     if (n === 0) return 1;
 
@@ -13,7 +13,7 @@ function factorial(n) {
     return result;
 }
 
-export default function App() {
+export default function App(): React.ReactElement {
     const [number, setNumber] = useState(1);
     const [theme, setTheme] = useState('light');
 
@@ -22,7 +22,7 @@ export default function App() {
     // solo se recalcula cuando la dependencia `number` cambia.
     const calculatedFactorial = factorial(number);
 
-    const themeStyles = {
+    const themeStyles: CSSProperties = {
         backgroundColor: theme === 'light' ? '#FFF' : '#333',
         color: theme === 'light' ? '#333' : '#FFF',
         padding: '2rem',

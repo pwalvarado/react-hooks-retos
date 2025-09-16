@@ -1,13 +1,14 @@
 import React from 'react';
 import { useLocalStorage } from './useLocalStorage';
 
-export default function App() {
-    // Usamos nuestro custom hook como si fuera useState
+export default function App(): React.JSX.Element {
+    // El objetivo es que este componente funcione correctamente
+    // una vez que hayas implementado el hook `useLocalStorage`.
     const [name, setName] = useLocalStorage('username', 'Invitado');
 
     return (
         <div style={{ padding: 20 }}>
-            <h3>Solución: Custom Hook `useLocalStorage`</h3>
+            <h3>Reto: Custom Hook `useLocalStorage`</h3>
             <input
                 type="text"
                 placeholder="Introduce tu nombre"
@@ -16,8 +17,8 @@ export default function App() {
             />
             <h4>Hola, {name}!</h4>
             <p>
-                Refresca la página o abre esta demo en otra pestaña. El valor se mantendrá
-                porque está guardado en localStorage.
+                Si implementas el hook correctamente, el valor que escribas
+                debería persistir después de refrescar la página.
             </p>
         </div>
     );

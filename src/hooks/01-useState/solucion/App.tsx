@@ -1,7 +1,7 @@
-import { useState } from "react";
+import React, { useState } from 'react';
 
-export default function ContadorSolucion() {
-  const [count, setCount] = useState(0);
+export default function ContadorSolucion(): React.JSX.Element {
+  const [count, setCount] = useState<number>(0);
 
   return (
     <div>

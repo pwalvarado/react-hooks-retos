@@ -1,14 +1,18 @@
-import { useRef } from 'react';
+import React, { useRef } from 'react';
 
-export default function App() {
-  const videoRef = useRef(null);
+export default function App(): React.JSX.Element {
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const handlePlay = () => {
-    videoRef.current.play();
+    if (videoRef.current) {
+      videoRef.current.play();
+    }
   };
 
   const handlePause = () => {
-    videoRef.current.pause();
+    if (videoRef.current) {
+      videoRef.current.pause();
+    }
   };
 
   return (

@@ -1,6 +1,21 @@
 import React, { useReducer, useState } from 'react';
 
-const initialState = {
+interface Todo {
+    id: number;
+    text: string;
+    completed: boolean;
+}
+
+interface State {
+    todos: Todo[];
+}
+
+type Action =
+    | { type: 'add-todo'; payload: { text: string } }
+    | { type: 'toggle-todo'; payload: { id: number } }
+    | { type: 'delete-todo'; payload: { id: number } };
+
+const initialState: State = {
     todos: [
         { id: 1, text: 'Aprender useReducer', completed: true },
         { id: 2, text: 'Practicar con un ejemplo', completed: false },
@@ -8,13 +23,13 @@ const initialState = {
 };
 
 export const ACTIONS = {
-    ADD_TODO: 'add-todo',
-    TOGGLE_TODO: 'toggle-todo',
-    DELETE_TODO: 'delete-todo',
+    ADD_TODO: 'add-todo' as const,
+    TOGGLE_TODO: 'toggle-todo' as const,
+    DELETE_TODO: 'delete-todo' as const,
 };
 
 // Reto: Completa la lógica del reducer para manejar las acciones.
-function reducer(state, action) {
+function reducer(state: State, action: Action): State {
     switch (action.type) {
         case ACTIONS.ADD_TODO:
             // Lógica para añadir un nuevo "todo" al array `state.todos`.
@@ -39,11 +54,11 @@ function reducer(state, action) {
     }
 }
 
-export default function App() {
+export default function App(): React.ReactElement {
     const [state, dispatch] = useReducer(reducer, initialState);
     const [newTodoText, setNewTodoText] = useState('');
 
-    const handleSubmit = (e) => {
+    const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (newTodoText.trim() === '') return;
 

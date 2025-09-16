@@ -1,8 +1,9 @@
-import { useRef } from 'react';
+import React, { useRef } from 'react';
 
-export default function App() {
+export default function App(): React.ReactElement {
     // Reto: 1. Crea una ref para el elemento de video.
-    // const videoRef = ...
+    // Consejo: especifica el tipo de elemento, por ejemplo: useRef<HTMLVideoElement>(null)
+    const videoRef = useRef<HTMLVideoElement>(null);
 
     const handlePlay = () => {
         // Reto: 2. Llama al método `play()` del elemento de video.
